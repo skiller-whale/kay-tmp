@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sound Lab</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Sound Lab</h1>
+  <p>How much can an agent find out from ten seconds of sound?</p>
+  <button id="rejoin" class="quiet" hidden>Record my own after all</button>
+</header>
+<main>
+  <section id="examples" aria-label="Example recordings">
+    <div class="intro">
+      <h2>See an example</h2>
+      <p>These are real reports by the same agent. It wasn’t told what the clips were. Listen, make your own guess, then see how it did.</p>
+      <div id="picker" role="group" aria-label="Choose an example"></div>
+    </div>
+    <div id="example-run"></div>
+  </section>
+  <section id="yours" aria-label="Your recording">
+    <div id="consent" class="card">
+      <h2>Try it on your own recording</h2>
+      <p>You’ll record ten seconds with your microphone, and Claude Opus 5.5 will spend about three minutes working out what it can. Talk, hum, tap the desk, make tea, or record a “silent” room: there’s more in there than you’d think.</p>
+      <h3>What happens to your recording</h3>
+      <ul>
+        <li><b>Nothing is recorded until you press Record.</b> You can listen back before it leaves your browser.</li>
+        <li><b>If you choose to analyse it,</b> the recording goes to this session’s temporary server, where the agent’s code measures it. The server deletes the recording when the analysis ends. If you then ask the agent to try harder, your browser sends it again, and it’s deleted again afterwards.</li>
+        <li><b>Claude doesn’t get the audio itself,</b> but it does get measurements, charts and a transcript of any speech. These are sent to Claude on Amazon Bedrock, so don’t say anything private or confidential.</li>
+        <li><b>Your results</b> stay on the temporary server until you delete them or the session’s environment shuts down.</li>
+        <li><b>If other people might be heard,</b> check that they’re happy with this first.</li>
+      </ul>
+      <p>This is optional. You can do the whole exercise with the examples.</p>
+      <div class="actions">
+        <button id="agree" class="primary">That’s fine, let me record</button>
+        <button id="decline">No thanks, just show me the examples</button>
+      </div>
+    </div>
+    <div id="recorder" class="card" hidden>
+      <h2 id="rec-title">Ready when you are</h2>
+      <p id="rec-text">Your browser will ask to use the microphone. Recording starts straight after and stops by itself after ten seconds.</p>
+      <canvas id="meter" width="1200" height="180" aria-hidden="true"></canvas>
+      <audio id="preview" controls hidden></audio>
+      <div class="actions">
+        <button id="record" class="primary record">Record 10 seconds</button>
+        <button id="analyse" class="primary" hidden>Analyse this recording</button>
+        <button id="again" hidden>Record again</button>
+        <button id="back" class="quiet">Don’t record</button>
+      </div>
+      <p id="rec-error" class="error" role="alert" hidden></p>
+    </div>
+    <div id="your-run"></div>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
