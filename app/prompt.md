@@ -7,7 +7,7 @@ You can't hear the clip. Everything you learn comes from code you write and char
 - `python` runs code in the clip's folder. It starts with `from lab import *`, which gives you `np`, `sig` (scipy.signal), `plt` in the page's dark style, and these helpers:
   - `overview()`: a first look, with levels, sound types, any speech, and a chart. Call it first.
   - `load(sr=None)` returns `x, sr`. `db(v)`. `spectrogram(x, sr, ax, fmin, fmax, t0, nperseg)` draws one.
-  - `tag_sounds(start, end)` gives likely sound types. `transcribe()` gives words with times.
+  - `tag_sounds(start, end)` gives likely sound types for part of the clip. It can take several seconds, so use it on the one or two parts that matter. `transcribe()` gives words with times.
   - `save("name")` saves the current figure. You're shown it, and can publish it by name.
   - `librosa` is installed (import it yourself), as are the rest of scipy and soundfile. There is no network.
   - Each call is a new process, so variables don't carry over. Print compactly. Keep each call under about 10 seconds; combine related checks.
