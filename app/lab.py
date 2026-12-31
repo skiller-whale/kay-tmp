@@ -71,7 +71,7 @@ def _whisper():
 def transcribe():
     """Words heard, with times and probabilities. It invents words when there is no speech: check no_speech and p."""
     x, _ = load(16000)
-    segments, info = _whisper().transcribe(x.astype("float32"), word_timestamps=True, beam_size=1, vad_filter=True)
+    segments, info = _whisper().transcribe(x.astype("float32"), word_timestamps=True, beam_size=1)
     return {"language": info.language, "language_p": round(info.language_probability, 2), "segments": [
         {"text": s.text.strip(), "no_speech": round(s.no_speech_prob, 2), "avg_logprob": round(s.avg_logprob, 2),
          "words": [[w.word.strip(), round(w.start, 2), round(w.end, 2), round(w.probability, 2)] for w in s.words or []]}
@@ -122,6 +122,8 @@ def overview():
     print("Level every 0.1 s (dBFS):", " ".join(f"{v:.0f}" for v in levels))
     print("Bands (dBFS):", ", ".join(f"{a}-{b} Hz {10 * np.log10(p[(f >= a) & (f < b)].sum() * f[1] + 1e-20):.0f}" for a, b in bands if a < sr / 2))
     print("Sound types, whole clip:", tag_sounds())
+    for a in np.arange(0, len(x) / sr - 1, 2):
+        print(f"  {a:.0f}-{a + 2:.0f} s:", tag_sounds(a, a + 2, 4))
     print("Speech-to-text:", json.dumps(transcribe(), ensure_ascii=False))
     fig, (a, b) = plt.subplots(2, 1, figsize=(10, 6.4), height_ratios=[1, 2.4], sharex=True)
     a.plot(np.arange(len(x)) / sr, x, lw=0.5)

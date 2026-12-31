@@ -68,7 +68,7 @@ def sandboxed(folder):
     return command
 
 
-async def run_code(folder, code, timeout=120):
+async def run_code(folder, code, timeout=60):
     before = {p: p.stat().st_mtime for p in folder.glob("*.png")}
     (folder / "code.py").write_text("from lab import *\n" + code)
     env = {"PATH": os.environ["PATH"], "PYTHONPATH": str(HERE), "HOME": str(folder), "TMPDIR": str(folder), "MPLCONFIGDIR": str(CACHE),
